@@ -1,5 +1,8 @@
 /work/
+/outputs/ISSEN.mp4
 node_modules/
 .DS_Store
 Thumbs.db
 .env
+__pycache__/
+*.pyc

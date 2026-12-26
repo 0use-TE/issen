@@ -1,34 +1,378 @@
-<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>一闪 · ISSEN | 月下芒原</title>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120f0e">
+<title>一闪 · ISSEN　枫落岭</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#06111b;color:#fffaed;overflow:hidden;font:clamp(12px,1.1vw,20px) "Microsoft YaHei",sans-serif;user-select:none}canvas,#shade,#ui{position:absolute;width:100%;height:100%;inset:0}#shade{background:linear-gradient(#010911a1,transparent 24%,transparent 66%,#01070ff7),radial-gradient(ellipse,transparent 49%,#02091373);pointer-events:none}
-button{background:none;color:inherit;border:none;font:inherit;cursor:pointer;letter-spacing:.15em;padding:.7em 1em}button:hover{color:#ffcd86}button:focus-visible{outline:1px solid gold}
-#bar,#dock,#hud{position:absolute;display:flex;align-items:center;justify-content:space-between;width:92%;left:4%;top:4%}
-.brand{font:bold 3.4em KaiTi,serif;display:flex;align-items:center;gap:.23em;transform:skew(-7deg);text-shadow:0 3px 7px #061420}
-.seal{background:#ba3527;color:white;font:normal .29em KaiTi;writing-mode:vertical-rl;padding:.4em .18em;letter-spacing:.1em;border:1px solid #ffb49a88}
-small{font: .8em Georgia;letter-spacing:.38em;color:#decba3}
-#mode{position:absolute;left:50%;transform:translateX(-50%);display:flex;white-space:nowrap;background:#06162366;border:1px solid #dfeef03d;padding:.22em;border-radius:3px}#mode button{padding:.65em 1.75em;color:#c5d2d9}#mode .sel{background:#f5edda;color:#132235}
-#settings{display:flex;gap:.65em}#settings button{display:grid;place-items:center;width:3em;height:3em;padding:0;border:1px solid #ffffff52;border-radius:50%;background:#04142166}svg{width:1.4em;height:1.4em;stroke:currentColor;fill:none;stroke-width:1.5}
-#dock{top:auto;bottom:5%;align-items:end}.keys{width:32%;font-size:.93em}.name{font:2.1em KaiTi;display:flex;gap:.55em;align-items:center;margin-bottom:.4em}.name b{font:bold .48em Georgia;letter-spacing:.12em;background:#be3829;padding:.28em .6em}.right{text-align:right}.right .name{flex-direction:row-reverse}.right b{background:#467597}
-.row{display:flex;gap:1.3em;line-height:2.25;white-space:nowrap;color:#e1e5e6}.right .row{justify-content:flex-end}kbd{display:inline-block;min-width:1.75em;text-align:center;background:#e4f6ff12;border:1px solid #cde8ff66;border-radius:3px;margin-right:.35em;line-height:1.6;font:inherit;font-family:Arial;color:white;line-height:1.6}
-#go{text-align:center;position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap}#start{display:block;background:#b93322;border:1px solid #f3976f;padding:.64em 2.4em;font:bold 1.55em KaiTi;letter-spacing:.34em;margin:.6em auto;box-shadow:0 0 0 3px #76231780,0 6px 18px #04091088}#start:hover{background:#da4d30;color:white}#hint,#foot{font-size:.85em;letter-spacing:.12em;color:#d4dce0}
-#hud{align-items:start;pointer-events:none}#hud section{width:39%}#hud .name{margin:0 0 .25em;font-size:1.75em}meter{display:block}.hp,.po{height:.6em;background:#0009;box-shadow:0 1px #cbd2da55;margin:.4em 0}.po{height:.25em;width:72%}.hp i,.po i{display:block;height:100%;background:#fff4d9}.po i{background:#ffc15e}.right .po,.right i{margin-left:auto}#time{text-align:center;font:2.5em Georgia}#time div{font: .35em sans-serif;letter-spacing:.2em}em{font:normal .55em Georgia;color:#fed597;letter-spacing:.2em}#foot{position:absolute;bottom:3%;width:100%;text-align:center}
-#call{position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);text-shadow:0 2px 14px #031322,0 2px 3px #031322;font: bold 5.6em KaiTi,serif;letter-spacing:.15em;text-align:center;white-space:nowrap;pointer-events:none}#call div{font:normal .2em "Microsoft YaHei";margin-top:1em;letter-spacing:.24em}
-[hidden]{display:none!important}#help{position:absolute;inset:0;background:#020b13b8;display:grid;place-items:center;backdrop-filter:blur(5px)}article{background:#0d202bf7;border:1px solid #bda57b;padding:2em 3em;max-height:92vh;overflow:auto;width:min(46em,94vw);line-height:1.9}h2{font:2em KaiTi;color:#f9ddad;margin:0}article button{background:#a82d21;padding:.4em 2em}strong{color:#ffd498}
-@media(max-aspect-ratio: 13/10){body{font-size:1.35vw}.row{gap:.5em}}
+*{box-sizing:border-box}
+:root{
+  --silk:#fbf4e4;--gold:#e6c38c;--red:#bc291b;--blue:#a7e9ff;
+  --song:"Noto Serif SC","Songti SC","SimSun",serif;
+  --ui:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;
+  --kai:KaiTi,"STKaiti","Noto Serif SC",serif;
+  --unit:min(1vh, .68vw);--margin:4vw;
+}
+html,body{height:100%;width:100%;overflow:hidden;margin:0;background:#100e0d;color:var(--silk);user-select:none;touch-action:none}
+body{font:clamp(13px,calc(var(--unit)*1.97),26px)/1.5 var(--ui);-webkit-font-smoothing:antialiased}
+svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round;display:inline-block;vertical-align:middle}
+button,input,select{font:inherit;color:inherit}
+button{appearance:none;border:0;outline:0;background:none;cursor:pointer;padding:0;letter-spacing:.11em}
+button:hover,button:focus-visible{color:var(--gold)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:1px solid #ebc88e;outline-offset:.31em}
+button:active{transform:scale(.975)}
+b,h1,h2,h3,p,figure{margin:0}
+[hidden]{display:none!important}
+#world,.layer,#fade,#loader{position:absolute;inset:0;width:100%;height:100%;display:block}
+#world{outline:0;cursor:none}
+.layer{pointer-events:none}
+.layer :is(button,input,select,label,a){pointer-events:auto}
+#fade{pointer-events:none;z-index:6;opacity:0;background:#0d0c0b;transition:opacity .36s}
+#loader{display:grid;place-items:center;background:#0e0e0e;z-index:8;transition:opacity .35s}
+#loader section{font:1.6em var(--song);text-align:center;letter-spacing:.26em}
+#loader em{display:block;letter-spacing:.55em;font:normal .48em/2 Georgia;color:var(--gold);margin:1.1em auto;opacity:.88}
+#loader i{display:block;margin:1.1em auto;background:linear-gradient(90deg,transparent,var(--gold),transparent);width:6em;height:1px;animation:breath 1.4s infinite}
+@keyframes breath{50%{opacity:.3;scale:.6 1}}
+#shade{background:radial-gradient(ellipse 79% 81% at 48% 44%,transparent 54%,#0e090651 100%);pointer-events:none}
+#home{
+  background:linear-gradient(90deg,#07080b08 0%,transparent 53%,#130c0b15 63%,#110e0bc4 88%,#0e0e0cd4),
+    linear-gradient(0deg,#090908cb,transparent 20%,transparent 85%,#0807073f);
+}
+.titleColumn{
+  position:absolute;right:4.4%;width:27%;top:12.4%;display:flex;align-items:center;
+  flex-direction:column;text-align:center;font-size:clamp(13px,calc(var(--unit)*2.03),28px);
+}
+#wordmark{position:relative;width:min(96%,43vh);filter:drop-shadow(.07em .2em .19em #16090693);transform:rotate(-4deg);margin:0 auto}
+#logo{display:block;width:100%;aspect-ratio:2/1;object-fit:contain}
+.seal{background:#b12a17;color:#fff3da;font:700 .99em/1.15 var(--kai);padding:.24em .08em;writing-mode:vertical-rl;border:1px solid #ffd2afa6;box-shadow:inset 0 0 0 .11em #b82917, inset 0 0 0 .16em #ffe6c887;letter-spacing:.1em;transform:rotate(4deg)}
+#wordmark .seal{position:absolute;right:-3.6%;top:64%;font-size:.61em;white-space:nowrap}
+.latin{display:flex;align-items:center;justify-content:center;gap:.8em;color:#f4dcaf;font:normal .83em Georgia,serif;margin-top:1.39em;letter-spacing:.61em;padding-left:.61em;text-shadow:0 2px 8px #170f0c}
+.latin:before,.latin:after{content:"";width:2.78em;height:1px;background:linear-gradient(90deg,transparent,#e5c690ac);margin-left:-.6em}
+.latin:after{transform:scaleX(-1)}
+.titleActions{margin-top:7.8vh;width:min(100%,41vh);display:flex;flex-direction:column;gap:1.13vh;align-items:center}
+.pick,.ink{
+  display:flex;align-items:center;justify-content:center;position:relative;z-index:1;
+  min-height:2.67em;width:100%;text-align:center;font:600 1.38em var(--song);letter-spacing:.27em;padding-left:.27em;
+  text-shadow:0 1px 9px #0c0704,0 1px 1px #231915;color:#fff6e2;transition:color .16s,letter-spacing .16s;
+}
+.pick::before,.ink:before{
+  position:absolute;inset:-.24em -1.2em;z-index:-1;content:"";background:var(--stroke) center/100% 100% no-repeat;
+  opacity:0;transform:scaleX(.8);transition:transform .2s,opacity .16s;
+}
+.pick.active,.pick.active:focus-visible,.ink,.ink:hover{color:#211711;font-weight:800;text-shadow:none;letter-spacing:.32em;outline:0}
+.pick.active:before,.ink:before{opacity:1;transform:scaleX(1)}
+.ink:hover:before{filter:sepia(.5) brightness(1.14)}
+.pick .mark,.ink .mark {position:absolute;left:14%;width:.46em;height:.46em;background:var(--red);transform:rotate(45deg);opacity:0}
+.pick .mark:before,.ink .mark:before{content:"";position:absolute;inset:-.18em;border:1px solid var(--red)}
+.pick.active .mark,.ink .mark{opacity:1}
+.corner{position:absolute;display:flex;align-items:center;gap:1em;text-shadow:0 2px 5px #100c09}
+#land{left:var(--margin);bottom:5.24%;gap:1.07em}
+#land svg{width:2.41em;height:2.41em;color:#f0d2a0;stroke-width:1.54;filter:drop-shadow(0 1px 4px #120f0e)}
+#land b{font:600 1.41em var(--song);letter-spacing:.23em;color:#fff6e6}
+#land .divider{width:1px;height:1.31em;background:#d9bf939e}
+#ruleTag{font:500 .93em var(--song);letter-spacing:.123em;color:#e6d5b9;white-space:nowrap}
+#utils{top:4.14%;right:3.8%;gap:1.068em;z-index:4}
+#utils button{width:1.84em;height:1.84em;display:grid;place-items:center;font-size:1.176em;color:#fff6e9;filter:drop-shadow(0 1px 3px #110b0b)}
+#utils button:hover{color:#ffcc81}
+#utils svg{height:1.23em;width:1.23em}
+#homeKeys{bottom:5.6%;right:var(--margin);color:#ecdcc6;gap:1.43em;font-size:.89em}
+#homeKeys span,.keyline{display:inline-flex;align-items:center;white-space:nowrap;gap:.52em}
+kbd{font:500 .94em/1.35 var(--ui);padding:.084em .39em;min-width:1.75em;text-align:center;letter-spacing:.02em;border:1px solid #ebdabe87;border-radius:.2em;box-shadow:0 2px 0 #b49e783d;background:#100e0d33;color:#fff9ec;white-space:nowrap}
+#hud{font-size:1em;text-shadow:0 1px 5px #0a0706,0 1px 2px #160908;z-index:3}
+#boss{position:absolute;top:3.8%;left:50%;transform:translateX(-50%);width:min(40.8%,67vh);text-align:center}
+#boss:before{content:"";position:absolute;left:-37%;right:-37%;top:-9vh;bottom:-1em;z-index:-1;background:radial-gradient(ellipse closest-side,#130e0a94,transparent)}
+#bossName{display:flex;align-items:center;justify-content:center;gap:.68em;font:700 1.32em/1.25 var(--song);letter-spacing:.245em;margin-bottom:.48em;padding-left:.25em}
+#bossName i{width:.31em;height:.31em;transform:rotate(45deg);border:1px solid var(--gold);background:#58241080;box-shadow:0 1px 4px #170f08}
+#bossName i:last-child{margin-left:-.25em}
+.hp-number{font:600 1.04em/1.1 "Segoe UI",sans-serif;letter-spacing:.035em;color:#ffefd5;white-space:nowrap;font-variant-numeric:tabular-nums}
+#foeValue{font-size:.75em;border-left:1px solid #eecc957c;padding-left:.97em}
+.meter{position:relative;background:#190f0df0;height:.91em;box-shadow:0 0 0 1px #241c19,0 0 0 2px #e4c193a3,0 2px 7px 2px #110905b0;overflow:hidden;transform:skew(-13deg)}
+.meter i,.meter b{display:block;position:absolute;inset:0;background:linear-gradient(#ff7253 0%,#d53621 25%,#be2415 78%,#8a160e);transform-origin:left center}
+.meter b{background:#ffe5be;transition:transform .41s ease-out .172s}
+#boss .meter:not(.guard){height:.84em}
+#boss .meter{transform:skew(13deg)}
+.meter.guard{height:.27em;margin-top:.47em;max-width:77%;background:#18100fda;box-shadow:0 0 0 1px #1f1713be,0 2px 3px #110905aa}
+.meter.guard i{background:#f6c675}
+#boss .guard{margin:.47em auto auto}
+.meter.guard.weak i{background:#ff622e}
+#vitality{position:absolute;left:4.42%;bottom:5.76%;width:min(25.48%,42vh)}
+#vitality:before{content:"";position:absolute;inset:-2.78em -3em -3em -8em;background:radial-gradient(ellipse,#0d0b0994,transparent 71%);z-index:-1}
+#resolve{display:flex;gap:.429em;margin-bottom:.712em;align-items:center}
+#resolve>i{position:relative;width:1.022em;height:1.022em;border-radius:50%;border:1.2px solid #efd195;background:#141210de;box-shadow:0 1px 4px #000a;overflow:hidden}
+#resolve>i u{position:absolute;inset:.102em;border-radius:50%;background:radial-gradient(circle at 40% 32%,#fffcd8,#e5a751 70%)}
+#resolve label{font-size:.8em;color:#f4dfb8;letter-spacing:.14em;margin-left:.41em}
+#playerValue{margin-left:auto}
+#hud.film :is(#stance,#combatKeys,#freeHint,#bossCue,#counter,#lock,#combo,#note){display:none}
+#hud.film #boss{top:1.67%}
+#hud.film #vitality{bottom:2.4%}
+#hud.film :is(#vitality,#boss){font-size:.82em}
+#hud.film .meter.guard{display:none}
+#hud.film #pauseBtn{top:2.77%}
+#stance{position:absolute;right:4.2%;bottom:11.7%;display:flex;align-items:center;gap:1.1em;white-space:nowrap}
+#stance:before{content:"";position:absolute;inset:-2em -4em -2em -3em;background:radial-gradient(ellipse,#130f0adb,transparent 71%);z-index:-1}
+#stance header{text-align:right}
+#stanceName{display:block;font:700 1.45em/1.24 var(--song);letter-spacing:.16em;margin-right:-.16em}
+#trait{display:block;font-size:.81em;letter-spacing:.14em;color:var(--gold);margin-top:.22em}
+#forms{display:flex;gap:.54em}
+#forms div{display:grid;place-items:center;position:relative;width:2.32em;height:2.32em;border:1px solid #ddc4a584;border-radius:50%;background:#100b0bbc;color:#f2e3cbb0;transition:color .16s,background .16s}
+#forms .chosen{color:#fff6e7;border-color:#ffdb8d;background:#a02416;box-shadow:0 0 0 2px #231409,0 0 0 3px #e5bd81aa}
+#forms svg{width:1.93em;height:1.93em;fill:currentColor;stroke:none;transform:rotate(var(--a))}
+#forms small{position:absolute;right:-.18em;bottom:-.15em;font:600 .769em/1.2 var(--ui);color:#fae8c6;text-shadow:0 1px 2px #160b05,1px 0 2px #160b05}
+#qte{position:absolute;top:72%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;text-align:center;gap:.75em}
+#qte:before{content:"";inset:-2em -7em;position:absolute;z-index:-1;background:radial-gradient(ellipse,#090705d0,transparent 68%)}
+#qte strong{font:700 1.74em/1 var(--kai);color:#ffe7b1;white-space:nowrap;letter-spacing:.15em;padding-left:.15em}
+#qte span{font:600 .97em/1.2 var(--ui);color:#ffefcf;letter-spacing:.11em}
+#dial{--time:100%;display:grid;place-items:center;width:5.61em;height:5.61em;border-radius:50%;background:conic-gradient(#ffda8a var(--time),#382a21 var(--time));box-shadow:0 0 0 1px #150b05,0 0 0 2px #ebc48c,0 1px 12px 3px #160703b6}
+#dial.late{background:conic-gradient(#ff5130 var(--time),#402822 var(--time))}
+#qteKey{display:grid;place-items:center;width:3.15em;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#9b2a1c,#5f120b 80%);font:700 1.57em var(--ui);color:#fff6da}
+#lock{position:absolute;left:0;top:0;will-change:transform;filter:drop-shadow(0 1px 2px #110a05)}
+#lock:before{content:"";position:absolute;left:-.266em;top:-.266em;width:.52em;height:.52em;background:#fffcf2;transform:rotate(45deg);outline:1px solid #21180aaa;outline-offset:.09em;box-shadow:0 0 .5em #1a110d}
+#lock:after{content:"";position:absolute;left:-.57em;top:-.57em;width:1.14em;height:1.14em;box-sizing:border-box;border:1px solid #fff5dbe6;transform:rotate(45deg)}
+#lock.red:after{border:2px solid #ff4128;scale:1.52}
+#lock.blue:after{border:2px solid #7dddff;scale:1.52}
+#freeHint,#bossCue,#note,#counter,#combo{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;letter-spacing:.099em}
+#freeHint{bottom:15.7%;font-size:.95em;color:#fff1d2}
+#bossCue{top:14.5%;font-size:.92em;font-weight:600;padding:.37em 1.2em;letter-spacing:.2em}
+#bossCue.red{color:#ffece5;background:linear-gradient(90deg,transparent,#841408ef 21% 79%,transparent)}
+#bossCue.blue{color:#daffff;background:linear-gradient(90deg,transparent,#144257ef 21% 79%,transparent)}
+#note{top:23.3%;font:700 2.48em var(--kai);letter-spacing:.16em;color:#fff6d8}
+#counter{top:70.7%;background:linear-gradient(90deg,transparent,#130d09ba 22% 78%,transparent);padding:.5em 2.63em;color:#ffdba7}
+#combo{left:auto;right:5%;top:30%;transform:none;color:#ffe1aa;font:600 1.52em var(--song)}
+#combatKeys{position:absolute;right:4%;bottom:5.8%;display:flex;gap:1.14em;align-items:center;color:#fff7e9;font-size:.89em}
+#combatKeys:before{position:absolute;content:"";z-index:-1;inset:-2em -3em;background:radial-gradient(ellipse,#0a0908a1,transparent 69%)}
+#pauseBtn{position:absolute;top:4%;right:4%;font-size:.87em;color:#fff0d9;opacity:.94}
+#pauseBtn kbd{font-size:.9em}
+#cinema:before,#cinema:after{position:absolute;content:"";left:0;right:0;height:var(--bars,0%);background:#080706;transition:height .36s ease;z-index:2}
+#cinema:before{top:0}#cinema:after{bottom:0}
+#impact{position:absolute;inset:0;pointer-events:none;z-index:1}
+#splash{position:absolute;top:24%;left:50%;transform:translate(-50%,-50%);font:700 3.62em var(--kai);text-align:center;letter-spacing:.24em;color:#fff3d7;text-shadow:0 3px 11px #261711,0 0 3px #1a0703;pointer-events:none}
+#splash small{display:block;font:500 .28em/1.6 var(--song);letter-spacing:.43em;color:#ffecd1;margin-top:.84em}
+#overlay{
+  z-index:5;pointer-events:auto;display:grid;place-items:center;
+  background:linear-gradient(90deg,#0b0c0cf2,#181510d9,#090908ed);backdrop-filter:blur(7px);
+  text-shadow:0 2px 8px #100e0c;overflow:auto;padding:4vh 0;
+}
+#overlay section{width:min(88vw,40em);display:flex;align-items:center;flex-direction:column;text-align:center;animation:appear .25s ease}
+@keyframes appear{from{opacity:0;transform:translateY(.54em)}to{opacity:1;transform:none}}
+#overlay h2{font:700 2.62em/1.31 var(--song);letter-spacing:.24em;padding-left:.24em;color:var(--silk);margin-bottom:.86em}
+#overlay h2:after{display:block;content:"";width:3.32em;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:.32em auto 0;position:relative;left:-.12em}
+#overlay #pauseScreen{width:min(77vw,21em)}
+.pauseActions{display:flex;flex-direction:column;gap:.476em;width:87%}
+#overlay #guideScreen{width:min(63em,91vw)}
+#overlay p{line-height:1.82;text-align:left}
+#guideScreen .instructions{display:grid;grid-template-columns:1fr 1fr;gap:3em;align-items:start;text-align:left}
+#guideScreen h3{font:600 1.23em var(--song);letter-spacing:.2em;color:var(--gold);margin-bottom:.6em}
+.moves{display:grid;grid-template-columns:1fr 1fr;font-size:.93em;row-gap:.28em;line-height:1.9;align-items:center}
+.moves span:nth-child(odd){color:#f2dbb3;white-space:nowrap;letter-spacing:.04em}
+.moves .wide{grid-column:1/-1;color:#e5c79a}
+#guideScreen .notes{font-size:.93em;color:#ebdfd2}
+.notes p{margin-bottom:.61em}
+.notes strong{color:#ffe3a8;font-weight:600}
+.notes .red{color:#ff8469}.notes .blue{color:#91e5ff}
+.ink{margin-top:1.49em;width:12.6em;font-size:1.17em;min-height:2.83em}
+.options{width:min(100%,31em);text-align:left;display:grid;grid-template-columns:1fr 1.27fr;row-gap:.579em;align-items:center}
+.options label{display:contents}
+.options span{font:500 1.073em var(--song);padding-left:.84em;letter-spacing:.218em}
+.options select,input[type="range"]{appearance:auto;background:#151310;color:#faecd6;border:1px solid #bd9e6e4a;padding:.44em .72em;accent-color:var(--gold);cursor:pointer}
+.options input{width:100%;margin:0;min-height:2.6em}
+.options select:disabled{color:#aca496;cursor:default}
+#settingHint{margin-top:1.12em;font-size:.89em;color:#e8cca3}
+#credits{font-size:.77em;max-width:39em;color:#c8bdac;margin-top:.82em;line-height:1.7}
+#credits summary{cursor:pointer;letter-spacing:.15em}
+#credits summary:hover,#credits a{color:#f6d8a6}
+#credits p{margin:.4em 0}
+#summary{z-index:3;display:flex;align-items:center;justify-content:center;background:linear-gradient(0deg,#060608e9,transparent 86%),#0c0d0e42;animation:appear .73s}
+#summary section{width:min(94vw,40em);text-align:center;padding-top:8vh}
+#summary h2{font:700 5.52em/1 var(--kai);letter-spacing:.256em;padding-left:.256em;text-shadow:0 .034em .14em #140c0b}
+#summary h3{margin:1.31em 0 2.74em;font:600 1.18em var(--song);letter-spacing:.286em;color:var(--gold)}
+#stats{display:flex;justify-content:center;gap:2.68em;width:100%;border-top:1px solid #ffdb963b;padding:1.39em 0 2.22em;color:#efdfc5;font-size:.93em}
+#stats b{display:block;font:normal 2.1em Georgia;margin-top:.24em;color:var(--silk)}
+.finalActions{display:flex;gap:1.8em;justify-content:center;margin:auto;width:92%}
+.finalActions .pick{font-size:1.16em;min-height:3.06em}
+@media(max-aspect-ratio: 4/3){
+  .titleColumn{top:17%;width:32%;right:2.7%}
+  #home{background:linear-gradient(90deg,transparent 39%,#0a0805ee 96%),linear-gradient(0deg,#100e0acd,transparent 22%)}
+  #homeKeys{font-size:.8em}
+  #combatKeys{font-size:.8em;gap:.72em}
+  #boss{width:50%}
+  #vitality{width:30%}
+  #combatKeys .extra{display:none}
+  #stance{font-size:.88em}
+}
+@media(max-height:560px),(max-width:760px){
+  body{font-size:clamp(10px,1.79vw,13px)}
+  .titleColumn{top:9%;font-size:clamp(10px,1.473vw,13px)}
+  .titleActions{margin-top:4vh}
+  .latin{margin-top:1em}
+  #homeKeys{display:none}
+  #combatKeys .extra{display:none}
+  #overlay{padding:3vh 0}
+  #overlay h2{font-size:2em;margin-bottom:.54em}
+  #guideScreen .instructions{gap:1.26em}
+  .ink{margin-top:.9em}
+  .options{row-gap:.35em}
+  #stats{gap:1.36em}
+  #bossCue{top:17%}
+  #note{top:26%}
+}
+@media(max-height:525px) and (min-width:565px){
+  #overlay #settingsScreen{width:min(55em,92vw)}
+  #settingsScreen .options{width:100%;grid-template-columns:repeat(2,1fr 1.35fr);gap:.38em .67em}
+  #settingsScreen .options label{display:grid;grid-column:span 2;grid-template-columns:1fr 1.35fr;align-items:center}
+  .options span{letter-spacing:.1em;padding-left:.33em}
+  .options select{min-width:0}
+  #settingHint{margin-top:.63em}
+  #guideScreen .instructions{font-size:.91em}
+  #overlay .ink{margin-top:.68em;min-height:2.38em}
+}
+@media(max-aspect-ratio: 4/5){
+  .titleColumn{top:10%;width:48%;right:5%;font-size:clamp(12px,2.6vw,19px)}
+  .titleActions{margin-top:6vh}
+  #guideScreen .instructions{grid-template-columns:1fr;gap:1em}
+  #homeKeys,#combatKeys{display:none}
+  #vitality{width:43%}
+  #boss{width:66%;top:7%}
+  #bossName{font-size:1.06em}
+  #stance{bottom:5.9%;font-size:.8em}
+  #trait,#resolve label{display:none}
+  #bossCue{top:16.5%}
+  #utils{top:3%}
+  #summary h2{font-size:3.8em}
+  #stats{gap:1.04em;font-size:.82em}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<canvas id="sky" width="2048" height="1152"></canvas><canvas id="world"></canvas><div id="shade"></div>
-<div id="ui"><div id="bar"><div class="brand">一闪<span class="seal">月下</span><small style="font-size:.26em">ISSEN</small></div>
-<div id="mode"><button class="sel">武士决斗</button><button>一刀生死</button></div>
-<div id="settings"><button id="guide" title="玩法说明" aria-label="玩法说明">?</button><button id="sound" title="声音 M" aria-label="声音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="wave" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button><button id="full" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></button></div></div>
-<div id="dock"><section class="keys"><div class="name"><b>P1</b>墨</div><div class="row"><span><kbd>A</kbd><kbd>D</kbd>移动</span><span><kbd>R</kbd><kbd>T</kbd>纵深</span><span><kbd>W</kbd>闪避</span></div><div class="row"><span><kbd>S</kbd>防御</span><span><kbd>F</kbd>轻斩</span><span><kbd>G</kbd>重斩</span><span><kbd>H</kbd>居合</span></div></section>
-<div id="go"><small>月 下 芒 原</small><button id="start">开始对决</button><div id="hint">空格开始 · 五局三胜</div></div>
-<section class="keys right"><div class="name"><b>P2</b>雪</div><div class="row"><span><kbd>←</kbd><kbd>→</kbd>移动</span><span><kbd>U</kbd><kbd>I</kbd>纵深</span><span><kbd>↑</kbd>闪避</span></div><div class="row"><span><kbd>↓</kbd>防御</span><span><kbd>J</kbd>轻斩</span><span><kbd>K</kbd>重斩</span><span><kbd>L</kbd>居合</span></div></section></div>
-<div id="hud" hidden></div><div id="foot" hidden>Esc 暂停 / 查看按键　 ·　 M 声音</div><div id="call"></div>
-<div id="help" hidden><article><h2 id="ht">武士决斗</h2>
-<p><strong>墨　P1</strong>　A / D 左右　R / T 向远 / 向近　W 闪避<br>　　　　 S 防御　F 轻斩　G 重斩　H 居合</p>
-<p><strong>雪　P2</strong>　← / → 左右　U / I 向远 / 向近　↑ 闪避<br>　　　　 ↓ 防御　J 轻斩　K 重斩　L 居合</p>
-<p>双方自动面向对手。出刀后方向锁定，侧移可避开刀锋。按方向闪避，无方向时后撤。轻斩最快，重斩削减大量架势，居合蓄势后自动突进，落空时容易被反击。</p>
-<p>按住防御挡刀，命中前 0.12 秒内按下可弹反。金条代表剩余架势，耗尽会短暂失衡，松开防御可恢复。连续点防会让弹反暂时失效。</p>
-<p>先拿三局获胜。每局 60 秒，超时按血量判定。平局重赛。一刀生死模式下，首次未防住的斩击直接决胜。</p>
-<button id="back">返回</button> <button id="home">回到标题</button></article></div></div>
+</head>
+<body>
+<canvas id="world" tabindex="-1" aria-label="枫落岭单人武士决斗"></canvas>
+<div id="shade" class="layer"></div>
+<main id="home" class="layer">
+  <div class="titleColumn">
+    <h1 id="wordmark"><img id="logo" alt="一闪"><span class="seal">剑戟</span></h1>
+    <div class="latin">ISSEN</div>
+    <nav class="titleActions" aria-label="主菜单">
+      <button class="pick active" id="start"><i class="mark"></i>开始决斗</button>
+      <button class="pick" id="guide"><i class="mark"></i>招式指南</button>
+      <button class="pick" id="settings"><i class="mark"></i>游戏设置</button>
+    </nav>
+  </div>
+  <div id="land" class="corner">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><circle cx="24" cy="24" r="19" stroke-width=".65"/><path stroke="none" fill="currentColor" d="M24 7l2.9 11.2 7-6.1-2.6 10.7 8.2-3.5-6.1 8.5 4.5 1.6-11.7 1.5L24 40l-1.6-9-11.5-1.7 4.1-2-6.2-8 8.9 3.7-2.8-11.1 6.2 6.2Z"/></svg>
+    <b>枫落岭</b><i class="divider"></i><span id="ruleTag">武士决斗</span>
+  </div>
+  <div id="homeKeys" class="corner"><span><kbd>↑</kbd><kbd>↓</kbd>选择</span><span><kbd>空格</kbd>确认</span></div>
+  <nav id="utils" class="corner" aria-label="快捷设置">
+    <button id="sound" title="声音 (M)" aria-label="声音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="wave" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+    <button id="full" title="全屏 (B)" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+  </nav>
+</main>
+<div id="hud" class="layer" hidden>
+  <section id="boss">
+    <div id="bossName"><i></i>白川玄斋<span id="foeValue" class="hp-number"></span><i></i></div>
+    <div class="meter"><b id="foeLoss"></b><i id="foeHp"></i></div>
+    <div class="meter guard"><i id="foeGuard"></i></div>
+  </section>
+  <section id="vitality">
+    <div id="resolve"><i><u></u></i><i><u></u></i><i><u></u></i><label>气力</label><span id="playerValue" class="hp-number"></span></div>
+    <div class="meter"><b id="playerLoss"></b><i id="playerHp"></i></div>
+    <div class="meter guard"><i id="playerGuard"></i></div>
+  </section>
+  <div id="lock" hidden></div>
+  <div id="freeHint" hidden><kbd>Q</kbd>　锁定对手</div>
+  <div id="bossCue" hidden></div>
+  <div id="counter" hidden><kbd>左键</kbd>　反击</div>
+  <div id="note" hidden></div>
+  <div id="combo" hidden></div>
+  <section id="stance">
+    <header><b id="stanceName">中段</b><span id="trait">格挡弹反</span></header>
+    <div id="forms" aria-label="数字键切换架势"></div>
+  </section>
+  <div id="qte" hidden>
+    <strong id="duelCall">拼刀</strong>
+    <div id="dial"><div id="qteKey"></div></div>
+    <span id="qteAlt"></span>
+  </div>
+  <div id="combatKeys">
+    <span class="keyline"><kbd>左键</kbd>轻斩</span><span class="keyline"><kbd>右键</kbd>防御</span>
+    <span class="keyline"><kbd>E</kbd>重斩</span><span class="keyline extra"><kbd>R</kbd>居合</span>
+    <span class="keyline"><kbd>空格</kbd>闪避</span><span class="keyline extra"><kbd>Q</kbd>锁定</span>
+  </div>
+  <button id="pauseBtn"><kbd>Esc</kbd> 暂停</button>
+</div>
+<div id="impact"></div>
+<div id="cinema" class="layer"></div>
+<div id="splash" hidden></div>
+<div id="summary" class="layer" hidden>
+  <section><h2 id="outcome"></h2><h3 id="verdict"></h3><div id="stats"></div>
+    <nav class="finalActions"><button id="again" class="pick active"><i class="mark"></i>再战一场</button><button id="leave" class="pick"><i class="mark"></i>回到标题</button></nav>
+  </section>
+</div>
+<div id="overlay" class="layer" role="dialog" aria-modal="true" hidden>
+  <section id="pauseScreen" hidden>
+    <h2>暂停</h2>
+    <nav class="pauseActions">
+      <button id="resume" class="pick active"><i class="mark"></i>继续决斗</button>
+      <button id="retry" class="pick"><i class="mark"></i>重新挑战</button>
+      <button id="moves" class="pick"><i class="mark"></i>招式指南</button>
+      <button id="options" class="pick"><i class="mark"></i>游戏设置</button>
+      <button id="quit" class="pick"><i class="mark"></i>回到标题</button>
+    </nav>
+  </section>
+  <section id="guideScreen" hidden>
+    <h2>招式指南</h2>
+    <div class="instructions">
+      <div>
+        <h3>步法与剑术</h3>
+        <div class="moves">
+          <span>进退与步法</span><span>W A S D</span>
+          <span>锁定 / 自由视角</span><span>鼠标中键 或 Q</span>
+          <span>视角 / 远近</span><span>移动鼠标 / Shift + 滚轮</span>
+          <span>切换架势</span><span>数字 1 – 4 或滚轮</span>
+          <span>轻斩 · 三连</span><span>鼠标左键 或 J</span>
+          <span>重斩 · 破防</span><span>E 或 K</span>
+          <span>架刀 · 弹反</span><span>鼠标右键 或 F</span>
+          <span>闪避 / 翻滚</span><span>空格 / 连按两次空格</span>
+          <span>居合 · 消耗一格</span><span>R</span>
+          <span>疗伤 · 消耗一格</span><span>C</span>
+          <span>暂停 / 声音 / 全屏</span><span>Esc / M / B</span>
+        </div>
+      </div>
+      <div class="notes">
+        <h3>识破对手的刀</h3>
+        <p>开场自动锁定。A、D 绕敌，W、S 进退。方向键配合空格闪避，单按向后撤。Shift + 空格直接翻滚。</p>
+        <p><strong>1 中段</strong>　擅长弹反　　<strong>2 上段</strong>　重斩破防<br><strong>3 下段</strong>　快刀疾闪　　<strong>4 胁构</strong>　远距突刺</p>
+        <p><strong>反击</strong>　按住右键防御。临近命中时按右键弹反，或按空格精准闪避。成功后按左键追击。</p>
+        <p><strong class="blue">蓝光突刺</strong>　可弹反或侧闪。<br><strong class="red">红光强攻</strong>　无法防御或弹反，及时闪避。</p>
+        <p><strong>拼刀</strong>　两刀相抵时，在金环耗尽前按一次提示键。成功会破防，按错或超时会被反击。</p>
+        <p>红条是生命，金条是架势，金珠是气力。命中、弹反和精准闪避可以积攒气力。</p>
+      </div>
+    </div>
+    <button class="ink" id="closeGuide"><i class="mark"></i>返回</button>
+  </section>
+  <section id="settingsScreen" hidden>
+    <h2>游戏设置</h2>
+    <div class="options">
+      <label><span>决斗规则</span><select id="rule"><option value="normal">武士决斗</option><option value="lethal">一刀生死</option></select></label>
+      <label><span>对手强度</span><select id="level"><option value="0">剑客 · 入门</option><option value="1" selected>武士 · 标准</option><option value="2">剑豪 · 困难</option></select></label>
+      <label><span>拼刀 QTE</span><select id="qteMode"><option value="normal">标准</option><option value="long">延长时限</option><option value="off">关闭</option></select></label>
+      <label><span>画面质量</span><select id="quality"><option value="auto">自动调整</option><option value="high">精细</option><option value="low">流畅</option></select></label>
+      <label><span>镜头震动</span><select id="shake"><option value="on">开启</option><option value="off">关闭</option></select></label>
+      <label><span>操作提示</span><select id="hints"><option value="on">开启</option><option value="off">关闭</option></select></label>
+      <label><span>鼠标灵敏度</span><input id="sensitivity" type="range" min="30" max="220" step="5" value="100"></label>
+      <label><span>配乐</span><select id="music"><option value="on">开启</option><option value="off">关闭</option></select></label>
+      <label><span>总音量</span><input id="volume" type="range" min="0" max="100" value="79"></label>
+    </div>
+    <p id="settingHint"></p>
+    <details id="credits">
+      <summary>制作与素材来源</summary>
+      <p>胴丸铠甲取自 <a href="https://sketchfab.com/3d-models/armadura-samurai-do-maru-bmvb-b35366f45556412d98b70276e03853af" target="_blank" rel="noopener noreferrer">Armadura Samurai Do-maru, BMVB</a>，由 Giravolt 发布，Aleix Barberà 制作，藏于 Biblioteca Museu Víctor Balaguer。根据 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 授权拆分、减面、整形、重新绑定与调色。</p>
+      <p>Three.js r160 · MIT　环境贴图与题字由 imagegen 生成。配乐及音效由 Sound 生成。</p>
+    </details>
+    <button class="ink" id="closeSettings"><i class="mark"></i>完成</button>
+  </section>
+</div>
+<div id="fade"></div>
+<div id="loader"><section>枫落岭<i></i><em id="progress">风 起 芒 原</em></section></div>
+<noscript>请启用 JavaScript 后运行《一闪》。</noscript>
 <script>
